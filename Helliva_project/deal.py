@@ -3,6 +3,27 @@ import random as rm
 import datetime as dt
 import os
 import time
+import json
+
+def coward():
+	cowards = tk.Toplevel()
+	cowards.title("YOU - Coward")
+	cowards.attributes("-fullscreen", True)
+	cowards.config(bg="black")
+
+def armagedon():
+	main_root.config(bg="#1e0000")
+	main_button.config(bg="#880000", fg="white")
+	sub_main_button.config(bg="#880000", fg="white")
+	sub_main_label.config(bg="#880000", fg="white")
+	soul_label.config(bg="#880000", fg="white")
+	main_label.config(bg="#FBFBFB", fg="#d903ff")
+	main_entry.config(bg="#880000", fg="white")
+	from game import start_game
+	time.sleep(2)
+	start_game()
+
+
 
 def main_click(event):
 	main_button.config(bg="#FF0000", fg="white")
@@ -34,7 +55,15 @@ def main_check():
 		check_button.bind("<Enter>", check_main_click)
 		check_button.bind("<Leave>", check_not_main_click)
 	else:
-		pass
+		armagedon()
+		toplev_root.destroy()
+		main_label.config(text="Amazing...)")
+		soul_label.config(text="Soul`s: 0")
+		sub_main_label.config(text=f"You`r name: {main_entry.get()}, Thank`s for buying.")
+
+
+		
+		
 
 
 main_root = tk.Tk()
@@ -49,7 +78,7 @@ main_label.pack(ipady=20)
 soul_label = tk.Label(main_root, text="Soul`s: 1", font=("Arial", 15), bg="#640000", fg="red")
 soul_label.pack()
 
-sub_main_label = tk.Label(main_root, text="Your Agree:", font=("Arial", 20), bg="#640000", fg="red")
+sub_main_label = tk.Label(main_root, text="You`re Agree:", font=("Arial", 20), bg="#640000", fg="red")
 sub_main_label.pack(pady=20)
 
 main_entry = tk.Entry(main_root, font=("Arial", 20), bg="#640000", fg="red")
@@ -61,11 +90,15 @@ main_button.bind("<Enter>", main_click)
 main_button.bind("<Leave>", not_a_main_click)
 
 
-sub_main_button = tk.Button(main_root, text="Leave...?", font=("Arial", 20), bg="#640000", fg="red", activebackground="white", activeforeground="red")
+sub_main_button = tk.Button(main_root, text="Leave...?", font=("Arial", 20), bg="#640000", fg="red", activebackground="white", activeforeground="red", command=coward)
 sub_main_button.pack(pady=15)
 sub_main_button.bind("<Enter>", sub_main_click)
 sub_main_button.bind("<Leave>", sub_not_a_main_click)
 
+
+
+
+main_root.mainloop()
 
 
 main_root.mainloop()
