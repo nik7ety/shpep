@@ -5,6 +5,7 @@ import os
 import time
 import json
 
+
 def coward():
 	cowards = tk.Toplevel()
 	cowards.title("YOU - Coward")
@@ -20,8 +21,7 @@ def armagedon():
 	main_label.config(bg="#FBFBFB", fg="#d903ff")
 	main_entry.config(bg="#880000", fg="white")
 	from game import start_game
-	time.sleep(2)
-	start_game()
+	main_root.after(2000, start_game())
 
 
 
@@ -55,15 +55,14 @@ def main_check():
 		check_button.bind("<Enter>", check_main_click)
 		check_button.bind("<Leave>", check_not_main_click)
 	else:
-		armagedon()
 		toplev_root.destroy()
+		armagedon()
+		user_name()
 		main_label.config(text="Amazing...)")
 		soul_label.config(text="Soul`s: 0")
+		soul()
 		sub_main_label.config(text=f"You`r name: {main_entry.get()}, Thank`s for buying.")
 
-
-		
-		
 
 
 main_root = tk.Tk()
@@ -95,10 +94,17 @@ sub_main_button.pack(pady=15)
 sub_main_button.bind("<Enter>", sub_main_click)
 sub_main_button.bind("<Leave>", sub_not_a_main_click)
 
+#снизу функции для пиписечной части с игрульками:
+def user_name():
+	list = []
+	list.append(main_entry.get())
 
-
+def soul():
+	trip = 0
+	if soul_label == "Soul`s: 0":
+		pass
+	else:
+		trip += 1
 
 main_root.mainloop()
-
-
-main_root.mainloop()
+#kakashka eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeew 
