@@ -6,11 +6,6 @@ import time
 import json
 from krot import run_krot
 
-def on_card_click(index):
-    if index == 0:
-        game_root.destroy()
-        run_krot() 
-
 def start_game():
     def clik(event):
         event.widget.config(bg="#900000", fg="red")
@@ -49,8 +44,5 @@ def start_game():
     exit_btn = tk.Button(game_root, text="Leave", bg="#670000", fg="white", 
                          font=("Arial", 14), command=game_root.destroy)
     exit_btn.grid(row=row_index + 1, column=0, columnspan=3, pady=20)
-
-    card_btn = tk.Button(game_root,command=lambda i=len(cards_data): on_card_click(i))
-    card_btn.pack()
 
     game_root.mainloop()
