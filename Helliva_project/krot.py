@@ -51,7 +51,4 @@ def start_timer():
         root.after(1000, start_timer)
     else:
         timer_finished[0] = True
-def run_krot():
-    first_minigame()
-    start_timer()
     root.mainloop()
