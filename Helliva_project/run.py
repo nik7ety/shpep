@@ -21,7 +21,7 @@ def armagedon():
 	main_label.config(bg="#FBFBFB", fg="#d903ff")
 	main_entry.config(bg="#880000", fg="white")
 	from game import start_game
-	main_root.after(2000, start_game())
+	main_root.after(2000, start_game)
 
 
 
