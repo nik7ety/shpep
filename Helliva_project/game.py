@@ -4,7 +4,6 @@ import datetime as dt
 import os
 import time
 import json
-from krot import run_krot
 
 def start_game():
     def clik(event):
