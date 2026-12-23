@@ -14,8 +14,9 @@ def start_game():
     def nclik(event):
         event.widget.config(bg="#300000", fg="white")
     def run_krot():
-        subprocess.Popen([sys.executable, "krot.py"])
-    game_root = tk.Tk()
+        krot_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "krot.py")
+        subprocess.Popen([sys.executable, krot_path])
+    game_root = tk.Toplevel()
     game_root.title("Big_choice")
     game_root.attributes("-fullscreen", True)
     game_root.config(bg="#1e0000")
@@ -50,7 +51,7 @@ def start_game():
     for i in range(1, row_index + 1):
         game_root.grid_rowconfigure(i, weight=1)
     exit_btn = tk.Button(game_root, text="Leave", bg="#670000", fg="white", 
-                         font=("Arial", 14), command=game_root.destroy)
+                        font=("Arial", 14), command=game_root.destroy)
     exit_btn.grid(row=row_index + 1, column=0, columnspan=3, pady=20)
 
     game_root.mainloop()
