@@ -4,12 +4,17 @@ import datetime as dt
 import os
 import time
 import json
+import subprocess  
+import sys   
+
 
 def start_game():
     def clik(event):
         event.widget.config(bg="#900000", fg="red")
     def nclik(event):
         event.widget.config(bg="#300000", fg="white")
+    def run_krot():
+        subprocess.Popen([sys.executable, "krot.py"])
     game_root = tk.Tk()
     game_root.title("Big_choice")
     game_root.attributes("-fullscreen", True)
@@ -32,6 +37,10 @@ def start_game():
         card_btn.grid(row=row_index, column=col_index, padx=20, pady=20)
         card_btn.bind("<Enter>", clik)
         card_btn.bind("<Leave>", nclik)
+
+        if card_text == "Game 1":
+            card_btn.config(command=run_krot)
+        
         col_index += 1
         if col_index > 2:  
             col_index = 0  
