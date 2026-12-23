@@ -107,4 +107,6 @@ def soul():
 		trip += 1
 
 main_root.mainloop()
+# if __name__ == "__main__":
+#     start_game()
 #kakashka eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeew 
