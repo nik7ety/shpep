@@ -54,6 +54,9 @@ def main_check():
 		check_button.pack(pady=10)
 		check_button.bind("<Enter>", check_main_click)
 		check_button.bind("<Leave>", check_not_main_click)
+	elif main_entry.get() == "poop":
+		go_away = tk.Label(toplev_root, text="GO AWAY EW!!!!", bg="#670000", fg="violet", font=("Times New Roman", 50))
+		go_away.pack(pady=20)
 	else:
 		toplev_root.destroy()
 		armagedon()
