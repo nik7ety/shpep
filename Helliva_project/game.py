@@ -50,7 +50,7 @@ def start_game():
                          font=("Arial", 14), command=game_root.destroy)
     exit_btn.grid(row=row_index + 1, column=0, columnspan=3, pady=20)
 
-    card_btn = tk.Button(game_root,                                         command=lambda i=len(cards_data):    on_card_click(i))
+    card_btn = tk.Button(game_root,command=lambda i=len(cards_data): on_card_click(i))
     card_btn.pack()
 
     game_root.mainloop()
